@@ -1,0 +1,610 @@
+{
+ "meta": {
+  "checked": "2026-12-03",
+  "note": "数据只取自厂商官方页面；第三方中转站的下线时间可能更早或更晚，以中转站公告为准。",
+  "status_meaning": {
+   "deprecated": "已宣布弃用，关停日前还能用，到期后标准 API 不再接受请求",
+   "shutdown": "已经关停",
+   "rerouted": "不报错，调用被厂商自动转给另一个模型（输出和计费都会变）",
+   "watch": "官方没写清，按同一天预警，待核"
+  },
+  "sources": [
+   "https://developers.openai.com/api/docs/deprecations",
+   "https://aistudio.google.com/docs/changelog"
+  ]
+ },
+ "entries": [
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-5",
+    "gpt-5-2025-08-07"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2026-12-11",
+   "announced": "2026-06-11",
+   "replacements": [
+    {
+     "model": "gpt-6.2-sol"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-5-mini",
+    "gpt-5-mini-2025-08-07"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2026-12-11",
+   "announced": "2026-06-11",
+   "replacements": [
+    {
+     "model": "gpt-6.1-terra"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-5-nano",
+    "gpt-5-nano-2025-08-07"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2026-12-11",
+   "announced": "2026-06-11",
+   "replacements": [
+    {
+     "model": "gpt-6-luna"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-5-pro",
+    "gpt-5-pro-2025-10-06"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2026-12-11",
+   "announced": "2026-06-11",
+   "replacements": [
+    {
+     "model": "gpt-6.2-sol",
+     "note": "Responses API 里设 reasoning.mode: pro，该模式单价官方价格表未单列"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "o3",
+    "o3-2025-04-16"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2026-12-11",
+   "announced": "2026-06-11",
+   "replacements": [
+    {
+     "model": "gpt-6.2-sol"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03",
+   "ambiguous": true
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "o3-pro",
+    "o3-pro-2025-06-10"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2026-12-11",
+   "announced": "2026-06-11",
+   "replacements": [
+    {
+     "model": "gpt-6.2-sol",
+     "note": "Responses API 里设 reasoning.mode: pro，该模式单价官方价格表未单列"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "tts-1",
+    "tts-1-hd"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-06",
+   "announced": "2026-10-01",
+   "replacements": [
+    {
+     "model": "gpt-realtime-2.1-mini"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-4o-mini-tts",
+    "gpt-4o-mini-tts-2025-03-20",
+    "gpt-4o-mini-tts-2025-12-15"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-06",
+   "announced": "2026-10-01",
+   "replacements": [
+    {
+     "model": "gpt-realtime-2.1-mini"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-4o-2024-08-06",
+    "gpt-4o-2024-11-20"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-14",
+   "announced": "2026-10-14",
+   "replacements": [
+    {
+     "model": "gpt-6-luna"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-4o-mini-2024-07-18"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-14",
+   "announced": "2026-10-14",
+   "replacements": [
+    {
+     "model": "gpt-6-luna"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-4.1-2025-04-14"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-14",
+   "announced": "2026-10-14",
+   "replacements": [
+    {
+     "model": "gpt-6-luna"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-4.1-mini-2025-04-14"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-14",
+   "announced": "2026-10-14",
+   "replacements": [
+    {
+     "model": "gpt-6-luna"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-4o",
+    "gpt-4o-mini",
+    "gpt-4.1",
+    "gpt-4.1-mini"
+   ],
+   "status": "watch",
+   "shutdown_date": "2027-01-14",
+   "announced": "2026-10-14",
+   "replacements": [
+    {
+     "model": "gpt-6-luna"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03",
+   "note": "官方弃用页只列了带日期的快照，没有单列这几个不带日期的别名；到期后别名是失效还是改指向别的模型，官方没写，按同一天预警，待核"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-realtime",
+    "gpt-realtime-2025-08-28",
+    "gpt-4o-realtime"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-20",
+   "announced": "2026-07-20",
+   "replacements": [
+    {
+     "model": "gpt-realtime-2.1"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-realtime-mini",
+    "gpt-realtime-mini-2025-12-15",
+    "gpt-4o-mini-realtime"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-20",
+   "announced": "2026-07-20",
+   "replacements": [
+    {
+     "model": "gpt-realtime-2.1-mini"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-audio",
+    "gpt-audio-2025-08-28",
+    "gpt-4o-audio",
+    "gpt-audio-mini",
+    "gpt-audio-mini-2025-12-15",
+    "gpt-4o-mini-audio"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-20",
+   "announced": "2026-07-20",
+   "replacements": [
+    {
+     "model": "gpt-audio-1.5"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-4o-mini-transcribe-2025-03-20"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-20",
+   "announced": "2026-07-20",
+   "replacements": [
+    {
+     "model": "gpt-4o-mini-transcribe-2025-12-15",
+     "note": "这个替代本身也在 2027-02-26 关停，建议直接换 gpt-transcribe"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-image-2",
+    "gpt-image-2-2026-04-21"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-02-10",
+   "announced": "2026-11-10",
+   "replacements": [
+    {
+     "model": "gpt-image-2.6-sunburst"
+    },
+    {
+     "model": "gpt-image-2.6-flare"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "whisper-1",
+    "gpt-4o-transcribe",
+    "gpt-4o-mini-transcribe",
+    "gpt-4o-mini-transcribe-2025-12-15",
+    "gpt-4o-transcribe-diarize"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-02-26",
+   "announced": "2026-08-26",
+   "replacements": [
+    {
+     "model": "gpt-live-transcribe",
+     "note": "实时转写"
+    },
+    {
+     "model": "gpt-transcribe",
+     "note": "离线转写"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-5.3-codex"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-04-01",
+   "announced": "2026-10-01",
+   "replacements": [
+    {
+     "model": "gpt-6.2-sol"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-5.4-nano",
+    "gpt-5.4-nano-2026-03-17"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-04-01",
+   "announced": "2026-10-01",
+   "replacements": [
+    {
+     "model": "gpt-6-luna"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-5.1",
+    "gpt-5.1-2025-11-13"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-04-01",
+   "announced": "2026-10-01",
+   "replacements": [
+    {
+     "model": "gpt-6.2-sol"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-image-1-mini",
+    "gpt-image-1.5",
+    "gpt-image-1.5-2025-12-16",
+    "chatgpt-image-latest"
+   ],
+   "status": "shutdown",
+   "shutdown_date": "2026-12-01",
+   "announced": "2026-06-02",
+   "replacements": [
+    {
+     "model": "gpt-image-2.6-sunburst"
+    },
+    {
+     "model": "gpt-image-2.6-flare"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-4.1-nano",
+    "gpt-4.1-nano-2025-04-14"
+   ],
+   "status": "shutdown",
+   "shutdown_date": "2026-10-23",
+   "announced": null,
+   "replacements": [
+    {
+     "model": "gpt-5.6-luna"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-4o-2024-05-13",
+    "o1",
+    "o1-2024-12-17",
+    "o3-mini",
+    "o3-mini-2025-01-31",
+    "gpt-4-turbo",
+    "gpt-4-turbo-2024-04-09"
+   ],
+   "status": "shutdown",
+   "shutdown_date": "2026-10-23",
+   "announced": null,
+   "replacements": [
+    {
+     "model": "gpt-5.6-sol"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "o1-pro",
+    "o1-pro-2025-03-19"
+   ],
+   "status": "shutdown",
+   "shutdown_date": "2026-10-23",
+   "announced": null,
+   "replacements": [
+    {
+     "model": "gpt-5.6-sol",
+     "note": "reasoning.mode: pro"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "o4-mini",
+    "o4-mini-2025-04-16",
+    "gpt-3.5-turbo",
+    "gpt-3.5-turbo-0125"
+   ],
+   "status": "shutdown",
+   "shutdown_date": "2026-10-23",
+   "announced": null,
+   "replacements": [
+    {
+     "model": "gpt-5.6-terra"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "gpt-3.5-turbo-1106",
+    "gpt-3.5-turbo-instruct"
+   ],
+   "status": "shutdown",
+   "shutdown_date": "2026-09-28",
+   "announced": null,
+   "replacements": [
+    {
+     "model": "gpt-5.6-terra"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "openai",
+   "names": [
+    "chatgpt-4o-latest"
+   ],
+   "status": "shutdown",
+   "shutdown_date": "2026-02-17",
+   "announced": null,
+   "replacements": [
+    {
+     "model": "gpt-5.1-chat-latest"
+    }
+   ],
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "google",
+   "names": [
+    "gemini-2.5-pro"
+   ],
+   "status": "rerouted",
+   "shutdown_date": "2026-12-01",
+   "announced": "2026-11-02",
+   "replacements": [
+    {
+     "model": "gemini-3.8-flash",
+     "note": "不报错，调用被自动转给新模型并按新模型计价"
+    }
+   ],
+   "source": "https://aistudio.google.com/docs/changelog",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "google",
+   "names": [
+    "gemini-2.5-flash"
+   ],
+   "status": "rerouted",
+   "shutdown_date": "2026-12-01",
+   "announced": "2026-11-02",
+   "replacements": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "note": "不报错，调用被自动转给新模型并按新模型计价"
+    }
+   ],
+   "source": "https://aistudio.google.com/docs/changelog",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "google",
+   "names": [
+    "gemini-omni-1.1-flash"
+   ],
+   "status": "rerouted",
+   "shutdown_date": "2026-12-03",
+   "announced": null,
+   "replacements": [
+    {
+     "model": "gemini-omni-1.2-flash"
+    }
+   ],
+   "source": "https://aistudio.google.com/docs/changelog",
+   "checked": "2026-12-03"
+  },
+  {
+   "provider": "google",
+   "names": [
+    "gemini-4-argon"
+   ],
+   "status": "rerouted",
+   "shutdown_date": "2026-12-15",
+   "announced": "2026-12-01",
+   "replacements": [
+    {
+     "model": "gemini-4-carbon",
+     "note": "AI Studio 里不能再选，API 调用转给新模型"
+    }
+   ],
+   "source": "https://aistudio.google.com/docs/changelog",
+   "checked": "2026-12-03"
+  }
+ ]
+}
