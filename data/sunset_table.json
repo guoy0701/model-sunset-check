@@ -1,6 +1,6 @@
 {
  "meta": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-05",
   "note": "数据只取自厂商官方页面；第三方中转站的下线时间可能更早或更晚，以中转站公告为准。",
   "status_meaning": {
    "deprecated": "已宣布弃用，关停日前还能用，到期后标准 API 不再接受请求",
@@ -10,7 +10,10 @@
   },
   "sources": [
    "https://developers.openai.com/api/docs/deprecations",
-   "https://aistudio.google.com/docs/changelog"
+   "https://aistudio.google.com/docs/changelog",
+   "https://help.aliyun.com/zh/model-studio/model-depreciation",
+   "https://docs.cloudbase.net/en/ai/announcement/hunyuan-legacy-models-offline",
+   "https://docs.volcengine.com/docs/ark/model-deprecation-notice"
   ]
  },
  "entries": [
@@ -605,6 +608,304 @@
    ],
    "source": "https://aistudio.google.com/docs/changelog",
    "checked": "2026-12-03"
+  },
+  {
+   "provider": "aliyun-bailian",
+   "names": [
+    "qwen3.5-plus",
+    "qwen3.5-plus-2026-02-15",
+    "qwen3.5-plus-2026-04-20",
+    "qwen3.5-397b-a17b"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-19",
+   "announced": "2026-10-19",
+   "exact_only": true,
+   "replacements": [
+    {
+     "model": "官方页未写",
+     "note": "二手报道说公告推荐 qwen3.8-flash；2026-11-18 已停止新购"
+    }
+   ],
+   "note": "官方说明：停止服务后按量付费调用失败；替代模型以公告和模型广场为准",
+   "source": "https://www.aliyun.com/notice/118728 ；https://help.aliyun.com/zh/model-studio/model-depreciation",
+   "checked": "2026-12-05"
+  },
+  {
+   "provider": "aliyun-bailian",
+   "names": [
+    "baichuan2-turbo",
+    "bailian_nl2sql",
+    "bailian_plugin",
+    "bailian_plugin_only_prod",
+    "cosyvoice-v3-plus",
+    "deepsearch",
+    "deepseek-r1-distill-llama-70b",
+    "deepseek-r1-distill-llama-8b",
+    "deepseek-r1-distill-qwen-1.5b",
+    "edu-ai",
+    "facechain-facedetect",
+    "fun-music-preview",
+    "fun-music-v1",
+    "glm-5",
+    "happyhorse-1.0-i2v",
+    "happyhorse-1.0-r2v",
+    "happyhorse-1.0-t2v",
+    "happyhorse-1.0-video-edit",
+    "image-erase-completion",
+    "image-instance-segmentation",
+    "kimi-k2.5",
+    "llama-4-maverick-17b-128e-instruct",
+    "llama-4-scout-17b-16e-instruct",
+    "MiniMax-M2.5",
+    "multimodal-embedding-one-peace-v1",
+    "multimodal-embedding-v1",
+    "qwen-14b-diandian",
+    "qwen-audio-asr",
+    "qwen-audio-turbo",
+    "qwen-audio-turbo-latest",
+    "qwen-bailian-pure-docbot-v3-pro",
+    "qwen-coder-plus-1106",
+    "qwen-flash",
+    "qwen-flash-2025-07-28",
+    "qwen-image-2.0-pro-2026-03-03",
+    "qwen-long",
+    "qwen-max",
+    "qwen-mt-image",
+    "qwen-plus",
+    "qwen-plus-2025-01-25",
+    "qwen-plus-2025-04-28",
+    "qwen-plus-2025-07-14",
+    "qwen-plus-2025-12-01",
+    "qwen-plus-latest",
+    "qwen-tts-flash",
+    "qwen-tts-vc-realtime-2025-08-20",
+    "qwen2.5-vl-embedding",
+    "qwen3-asr-flash",
+    "qwen3-asr-flash-filetrans",
+    "qwen3-asr-flash-realtime",
+    "qwen3-coder-flash",
+    "qwen3-coder-flash-2025-07-28",
+    "qwen3-livetranslate-flash",
+    "qwen3-livetranslate-flash-2025-12-01",
+    "qwen3-omni-flash",
+    "qwen3-omni-flash-realtime-2025-09-15",
+    "qwen3-tts-flash",
+    "qwen3-tts-flash-realtime",
+    "qwen3-vl-plus",
+    "qwen3-vl-plus-2025-12-19-us",
+    "qwen3-vl-plus-us",
+    "qwen3.5-122b-a10b",
+    "qwen3.5-27b",
+    "qwen3.5-35b-a3b",
+    "qwen3.5-flash",
+    "qwen3.5-flash-2026-02-23",
+    "sambert-beth-v1",
+    "sambert-betty-v1",
+    "sambert-brian-v1",
+    "sambert-cally-v1",
+    "sambert-camila-v1",
+    "sambert-cindy-v1",
+    "sambert-clara-v1",
+    "sambert-donna-v1",
+    "sambert-eva-v1",
+    "sambert-hanna-v1",
+    "sambert-indah-v1",
+    "sambert-perla-v1",
+    "sambert-waan-v1",
+    "sambert-zhichu-v1",
+    "sambert-zhida-v1",
+    "sambert-zhide-v1",
+    "sambert-zhifei-v1",
+    "sambert-zhigui-v1",
+    "sambert-zhihao-v1",
+    "sambert-zhijia-v1",
+    "sambert-zhijing-v1",
+    "sambert-zhilun-v1",
+    "sambert-zhimao-v1",
+    "sambert-zhimiao-emo-v1",
+    "sambert-zhiming-v1",
+    "sambert-zhimo-v1",
+    "sambert-zhina-v1",
+    "sambert-zhinan-v1",
+    "sambert-zhiqi-v1",
+    "sambert-zhiqian-v1",
+    "sambert-zhiru-v1",
+    "sambert-zhishu-v1",
+    "sambert-zhishuo-v1",
+    "sambert-zhistella-v1",
+    "sambert-zhiting-v1",
+    "sambert-zhiwei-v1",
+    "sambert-zhixiang-v1",
+    "sambert-zhixiao-v1",
+    "sambert-zhiya-v1",
+    "sambert-zhiye-v1",
+    "sambert-zhiying-v1",
+    "sambert-zhiyuan-v1",
+    "sambert-zhiyue-v1",
+    "shoemodel-v1",
+    "stable-diffusion-v1.5",
+    "tashan-lite",
+    "tashan-turbo",
+    "text-embedding-async-v1",
+    "text-embedding-async-v2",
+    "text-embedding-v1",
+    "text-embedding-v2",
+    "video-style-transform",
+    "videoretalk",
+    "virtualmodel-v2",
+    "wan2.1-i2v-plus",
+    "wan2.1-i2v-turbo",
+    "wan2.1-kf2v-plus",
+    "wan2.1-t2i-plus",
+    "wan2.1-t2i-turbo",
+    "wan2.1-t2v-plus",
+    "wan2.1-t2v-turbo",
+    "wan2.1-vace-plus",
+    "wan2.2-animate-mix",
+    "wan2.2-animate-move",
+    "wan2.2-i2v-flash",
+    "wan2.2-i2v-plus",
+    "wan2.2-kf2v-flash",
+    "wan2.2-s2v",
+    "wan2.2-s2v-detect",
+    "wan2.2-t2i-plus",
+    "wan2.2-t2v-plus",
+    "wan2.5-i2i-preview",
+    "wan2.5-i2v-preview",
+    "wan2.5-t2i-preview",
+    "wan2.5-t2v-preview",
+    "wan2.6-i2v-flash",
+    "wan2.6-image",
+    "wan2.6-r2v",
+    "wan2.6-r2v-flash",
+    "wan2.6-t2i",
+    "wan2.6-t2v",
+    "wan2.7-image-realtime",
+    "wan2.7-r2v",
+    "wan2.7-t2v",
+    "wan2.7-videoedit",
+    "wanx-image-processing",
+    "wanx-lite",
+    "wanx-poster-generation-v1",
+    "wanx-sketch-to-image-lite",
+    "wanx-style-repaint-v1",
+    "wanx-v1",
+    "wanx-video2audio",
+    "wanx-virtualmodel",
+    "wanx-x-painting",
+    "wanx2.0-t2i-turbo",
+    "wanx2.1-i2v-plus",
+    "wanx2.1-i2v-turbo",
+    "wanx2.1-kf2v-plus",
+    "wanx2.1-t2i-plus",
+    "wanx2.1-t2i-turbo",
+    "wanx2.1-t2v-plus",
+    "wanx2.1-t2v-turbo",
+    "wanx2.1-vace-plus"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-03-01",
+   "announced": "2026-11-30",
+   "exact_only": true,
+   "replacements": [
+    {
+     "model": "官方页未写",
+     "note": "2026-12-30 停止新购；text-embedding-v1/v2 换型号要把向量库全部重新生成"
+    }
+   ],
+   "note": "官方说明：停止服务后按量付费调用失败；替代模型以公告和模型广场为准；全地域",
+   "source": "https://www.aliyun.com/notice/118917 ；https://help.aliyun.com/zh/model-studio/model-depreciation",
+   "checked": "2026-12-05"
+  },
+  {
+   "provider": "aliyun-bailian",
+   "names": [
+    "qwen3.6-flash",
+    "wan2.6-i2v"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-03-01",
+   "announced": "2026-11-30",
+   "exact_only": true,
+   "replacements": [
+    {
+     "model": "官方页未写"
+    }
+   ],
+   "note": "只在美东（弗吉尼亚）美国部署模式下线，国内地域不受影响",
+   "source": "https://help.aliyun.com/zh/model-studio/model-depreciation",
+   "checked": "2026-12-05"
+  },
+  {
+   "provider": "tencent-cloudbase",
+   "names": [
+    "hy3"
+   ],
+   "status": "rerouted",
+   "shutdown_date": "2026-12-30",
+   "exact_only": true,
+   "replacements": [
+    {
+     "model": "hy4-flash",
+     "note": "到期没迁移自动切到 hy4-flash 并按 hy4-flash 计费；hunyuan-v3 provider 同时下线，createModel 改用 cloudbase"
+    }
+   ],
+   "source": "https://docs.cloudbase.net/en/ai/announcement/hunyuan-legacy-models-offline",
+   "checked": "2026-12-05"
+  },
+  {
+   "provider": "tencent-cloudbase",
+   "names": [
+    "hunyuan-t1-vision-20250916",
+    "hy-vision-2.0-instruct"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2026-12-30",
+   "exact_only": true,
+   "replacements": [
+    {
+     "model": "hy4",
+     "note": "不自动切换，到期调用失败"
+    }
+   ],
+   "source": "https://docs.cloudbase.net/en/ai/announcement/hunyuan-legacy-models-offline",
+   "checked": "2026-12-05"
+  },
+  {
+   "provider": "tencent-cloudbase",
+   "names": [
+    "hy-role",
+    "hunyuan-role-latest"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2026-12-30",
+   "exact_only": true,
+   "replacements": [
+    {
+     "model": "hy4-flash",
+     "note": "不自动切换，到期调用失败"
+    }
+   ],
+   "source": "https://docs.cloudbase.net/en/ai/announcement/hunyuan-legacy-models-offline",
+   "checked": "2026-12-05"
+  },
+  {
+   "provider": "volcengine-ark",
+   "names": [
+    "doubao-seed-2-0-pro-260215"
+   ],
+   "status": "deprecated",
+   "shutdown_date": "2027-01-22",
+   "exact_only": true,
+   "replacements": [
+    {
+     "model": "doubao-seed-2-1-lite-260915",
+     "note": "到期自动迁移或直接关停；自定义推理接入点要先在开通管理里开通替代模型，否则切换后报错；精调模型、开了安心体验或用量上限的接入点当天直接关停"
+    }
+   ],
+   "source": "https://docs.volcengine.com/docs/ark/model-deprecation-notice",
+   "checked": "2026-12-05"
   }
  ]
 }

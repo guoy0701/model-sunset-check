@@ -317,5 +317,43 @@ class ListTest(unittest.TestCase):
         self.assertTrue(re.search(r"2026-12-11", out))
 
 
+class DomesticVendorTest(unittest.TestCase):
+    """12-05 补：阿里云百炼、腾讯云开发、火山方舟（数据取自官方页，见 sunset_table.json 的 source）。"""
+
+    def setUp(self):
+        self.t = sc.Table.load()
+
+    def test_bailian_aliases_and_embeddings(self):
+        for n in ("qwen-plus", "qwen-max", "qwen-flash", "qwen-long", "text-embedding-v1", "text-embedding-v2", "qwen-plus-latest"):
+            e = self.t.lookup(n)
+            self.assertIsNotNone(e, n)
+            self.assertEqual(e["shutdown_date"], "2027-03-01", n)
+        self.assertEqual(self.t.lookup("qwen3.5-plus")["shutdown_date"], "2027-01-19")
+
+    def test_bailian_unlisted_snapshot_not_flagged(self):
+        self.assertIsNone(self.t.lookup("qwen-plus-2026-09-01"))   # 没列进名单的快照不报
+        self.assertIsNotNone(self.t.lookup("qwen-plus-2025-07-14"))
+        self.assertIsNone(self.t.lookup("text-embedding-v3"))
+        self.assertIsNone(self.t.lookup("text-embedding-v4"))
+
+    def test_us_only_note(self):
+        e = self.t.lookup("qwen3.6-flash")
+        self.assertIn("美东", e["note"])
+
+    def test_cloudbase_and_ark(self):
+        self.assertEqual(self.t.lookup("hy3")["status"], "rerouted")
+        self.assertEqual(self.t.lookup("hy-role")["shutdown_date"], "2026-12-30")
+        e = self.t.lookup("doubao-seed-2-0-pro-260215")
+        self.assertEqual(e["replacements"][0]["model"], "doubao-seed-2-1-lite-260915")
+
+    def test_scan_python_snippet(self):
+        code = "\n".join(['llm = ChatTongyi(model="qwen-plus")',
+                          'emb = DashScopeEmbeddings(model="text-embedding-v2")',
+                          'x = "hy3"',
+                          '# hy3 is short'])
+        hits = sc.scan_text(code, self.t, "app.py")
+        self.assertEqual(sorted(h["model"] for h in hits), ["hy3", "qwen-plus", "text-embedding-v2"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,18 @@
 
 大模型型号关停检查。OpenAI 在 **2026-12-11** 关停 gpt-5、gpt-5-mini、gpt-5-nano、gpt-5-pro、o3、o3-pro，之后标准 API 不再接受这些型号的请求。Google 从 2026-12-01 起把发给 gemini-2.5-pro 的请求自动转给 gemini-3.8-flash，接口不报错，但回答换了模型，计费也按新模型算。
 
+**2026-12-05 补了国内厂商**（数据都取自官方页面，见 `data/sunset_table.json` 每条的 source）：
+
+| 关停日 | 厂商 | 型号 | 到期行为 |
+|---|---|---|---|
+| 2026-12-30 | 腾讯云开发 CloudBase | `hy3` | 自动切到 `hy4-flash`，按新模型计费；`hunyuan-v3` provider 同时下线 |
+| 2026-12-30 | 腾讯云开发 CloudBase | `hunyuan-t1-vision-20250916`、`hy-vision-2.0-instruct`、`hy-role`、`hunyuan-role-latest` | 不自动切换，调用失败 |
+| 2027-01-19 | 阿里云百炼 | `qwen3.5-plus` 及其两个快照、`qwen3.5-397b-a17b` | 调用失败 |
+| 2027-01-22 | 火山方舟 | `doubao-seed-2-0-pro-260215` | 推荐换 `doubao-seed-2-1-lite-260915`；自定义推理接入点要先开通替代模型，否则切换后报错 |
+| **2027-03-01** | **阿里云百炼** | **`qwen-plus`、`qwen-max`、`qwen-flash`、`qwen-long`、`qwen-plus-latest`、`text-embedding-v1`、`text-embedding-v2`** 等 169 个（全地域），另有 2 个只在美东部署下线 | 2026-12-30 停止新购；停止服务后按量付费调用失败 |
+
+百炼这批最要紧：`qwen-plus`、`qwen-max` 是大量教程、Dify/LangChain 示例里的默认写法；`text-embedding-v1/v2` 换型号后向量维度和分布都变，知识库要全部重新生成向量，不能只改一行配置。百炼是按快照逐个列名单的，所以表里给这几家加了 `exact_only`：没列进名单的新快照（比如某个 `qwen-plus-2026-…`）不会被误报。
+
 这个小工具做四件事，全部离线完成：
 
 1. 自带一张弃用表（型号、关停日、官方推荐的替代型号、来源链接、核对日期），单独放在 `data/sunset_table.json` 里，方便更新。

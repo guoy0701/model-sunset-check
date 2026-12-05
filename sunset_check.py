@@ -88,7 +88,12 @@ class Table:
     def lookup(self, name):
         """先精确匹配；表里没有的带日期快照（如 gpt-5-mini-2025-09-01）退回不带日期的名字。"""
         low = name.lower()
-        return self.by_name.get(low) or self.by_name.get(DATE_SUFFIX_RE.sub("", low))
+        e = self.by_name.get(low)
+        if e:
+            return e
+        e = self.by_name.get(DATE_SUFFIX_RE.sub("", low))
+        # exact_only：阿里云百炼等厂商按快照逐个列下线名单，没列的新快照不能退回别名去报
+        return None if (e and e.get("exact_only")) else e
 
 
 def is_ambiguous(name, entry):
