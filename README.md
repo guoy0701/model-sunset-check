@@ -23,6 +23,15 @@
 
 只用 Python 标准库（3.8 及以上），不用装依赖。
 
+## 遇到这些报错或现象，多半就是这件事
+
+| 你看到的 | 原因 | 先跑 |
+|---|---|---|
+| `Error code: 404` + ``The model `gpt-5-mini` does not exist or you do not have access to it.``，`code` 是 `model_not_found`（换成 `o3`、`gpt-5` 等同理） | 2026-12-11 起 OpenAI 关停 gpt-5、gpt-5-mini、gpt-5-nano、gpt-5-pro、o3、o3-pro，标准 API 不再接受这些型号 | `python sunset_check.py scan ./项目`，把写死型号名的每一处找出来，连同官方推荐的替代型号 |
+| 代码里搜不到型号名，却照样 404 | 型号写在 `.env`、YAML、`docker-compose`、`.ipynb` 里，或者是 OpenRouter 写法 `openai/gpt-5-mini`、微调名 `ft:gpt-…` | `scan` 默认就扫这些配置文件和写法；依赖库自带的默认型号要看库的文档 |
+| Gemini 接口不报错，但回答变了、账单变了，响应里的 `modelVersion` 和你请求的型号对不上 | 2026-12-01 起发给 gemini-2.5-pro 的请求被自动转给 gemini-3.8-flash，按新模型计费 | `python sunset_check.py list --within 45` 看哪些型号在被转发 |
+| 百炼、腾讯云开发、火山方舟的型号调用开始失败 | 见上表：2026-12-30、2027-01-19、2027-01-22、2027-03-01 几批 | 同上；`text-embedding-v1/v2` 换型号后要重新生成全部向量 |
+
 ## 快速开始
 
 ```bash
