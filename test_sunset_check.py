@@ -84,6 +84,14 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(self.models('model: "openai/gpt-5-mini"'), ["gpt-5-mini"])
         self.assertEqual(self.models('"ft:gpt-4o-mini-2024-07-18:acme::abc123"'), ["gpt-4o-mini-2024-07-18"])
 
+    def test_openai_fine_tuning_api_1215(self):
+        self.assertEqual(self.models("curl https://api.openai.com/v1/fine_tuning/jobs"), ["fine_tuning"])
+        self.assertEqual(self.models("job = client.fine_tuning.jobs.create(training_file=f)"),
+                         ["client.fine_tuning.jobs.create"])
+        self.assertEqual(self.models("await openai.fineTuning.jobs.create({})"), ["openai.fineTuning.jobs.create"])
+        e = self.t.lookup("fine_tuning")
+        self.assertEqual(e["shutdown_date"], "2026-12-15")
+
     def test_unknown_dated_snapshot_falls_back_to_base(self):
         hits = sc.scan_text('m = "gpt-5-mini-2025-09-30"', self.t)
         self.assertEqual(len(hits), 1)
