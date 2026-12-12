@@ -1,7 +1,7 @@
 {
   "meta": {
-    "checked": "2026-12-11",
-    "note": "数据只取自厂商官方页面；第三方中转站的下线时间可能更早或更晚，以中转站公告为准。",
+    "checked": "2026-12-12",
+    "note": "数据只取自厂商官方页面；第三方中转站的下线时间可能更早或更晚，以中转站公告为准。Azure OpenAI 的退役日和 OpenAI 直连不同，写在 other_channels 里；微软会改日期（gpt-5-mini 11 月从 2027-02-09 推到 2027-07-13），以 Azure 门户为准。",
     "status_meaning": {
       "deprecated": "已宣布弃用，关停日前还能用，到期后标准 API 不再接受请求",
       "shutdown": "已经关停",
@@ -13,7 +13,8 @@
       "https://aistudio.google.com/docs/changelog",
       "https://help.aliyun.com/zh/model-studio/model-depreciation",
       "https://docs.cloudbase.net/en/ai/announcement/hunyuan-legacy-models-offline",
-      "https://docs.volcengine.com/docs/ark/model-deprecation-notice"
+      "https://docs.volcengine.com/docs/ark/model-deprecation-notice",
+      "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule"
     ]
   },
   "entries": [
@@ -23,7 +24,7 @@
         "gpt-5",
         "gpt-5-2025-08-07"
       ],
-      "status": "deprecated",
+      "status": "shutdown",
       "shutdown_date": "2026-12-11",
       "announced": "2026-06-11",
       "replacements": [
@@ -32,7 +33,15 @@
         }
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
-      "checked": "2026-12-03"
+      "checked": "2026-12-12",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2027-02-09",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12"
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -40,7 +49,7 @@
         "gpt-5-mini",
         "gpt-5-mini-2025-08-07"
       ],
-      "status": "deprecated",
+      "status": "shutdown",
       "shutdown_date": "2026-12-11",
       "announced": "2026-06-11",
       "replacements": [
@@ -49,7 +58,16 @@
         }
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
-      "checked": "2026-12-03"
+      "checked": "2026-12-12",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2027-07-13",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12",
+          "note": "11 月初微软写的是 2027-02-09，后来推迟"
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -57,7 +75,7 @@
         "gpt-5-nano",
         "gpt-5-nano-2025-08-07"
       ],
-      "status": "deprecated",
+      "status": "shutdown",
       "shutdown_date": "2026-12-11",
       "announced": "2026-06-11",
       "replacements": [
@@ -66,7 +84,15 @@
         }
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
-      "checked": "2026-12-03"
+      "checked": "2026-12-12",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2027-02-09",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12"
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -74,7 +100,7 @@
         "gpt-5-pro",
         "gpt-5-pro-2025-10-06"
       ],
-      "status": "deprecated",
+      "status": "shutdown",
       "shutdown_date": "2026-12-11",
       "announced": "2026-06-11",
       "replacements": [
@@ -84,7 +110,15 @@
         }
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
-      "checked": "2026-12-03"
+      "checked": "2026-12-12",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2027-04-07",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12"
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -92,7 +126,7 @@
         "o3",
         "o3-2025-04-16"
       ],
-      "status": "deprecated",
+      "status": "shutdown",
       "shutdown_date": "2026-12-11",
       "announced": "2026-06-11",
       "replacements": [
@@ -101,8 +135,17 @@
         }
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
-      "checked": "2026-12-03",
-      "ambiguous": true
+      "checked": "2026-12-12",
+      "ambiguous": true,
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2026-11-19",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12",
+          "note": "Azure 比 OpenAI 直连还早停"
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -110,7 +153,7 @@
         "o3-pro",
         "o3-pro-2025-06-10"
       ],
-      "status": "deprecated",
+      "status": "shutdown",
       "shutdown_date": "2026-12-11",
       "announced": "2026-06-11",
       "replacements": [
@@ -120,7 +163,16 @@
         }
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
-      "checked": "2026-12-03"
+      "checked": "2026-12-12",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2026-11-19",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12",
+          "note": "Azure 比 OpenAI 直连还早停"
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -172,7 +224,16 @@
         }
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
-      "checked": "2026-12-03"
+      "checked": "2026-12-03",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2027-04-14",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12",
+          "note": "Global/Data Zone Standard 部署到期自动升级 gpt-5.1，Provisioned 不自动升级"
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -188,7 +249,16 @@
         }
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
-      "checked": "2026-12-03"
+      "checked": "2026-12-03",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2027-04-14",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12",
+          "note": "Global/Data Zone Standard 部署到期自动升级 gpt-5.1，Provisioned 不自动升级"
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -204,7 +274,16 @@
         }
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
-      "checked": "2026-12-03"
+      "checked": "2026-12-03",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2027-04-14",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12",
+          "note": "Global/Data Zone Standard 部署到期自动升级 gpt-5.1，Provisioned 不自动升级"
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -220,7 +299,16 @@
         }
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
-      "checked": "2026-12-03"
+      "checked": "2026-12-03",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2027-04-14",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12",
+          "note": "Global/Data Zone Standard 部署到期自动升级 gpt-5.1，Provisioned 不自动升级"
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -240,7 +328,16 @@
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
       "checked": "2026-12-03",
-      "note": "官方弃用页只列了带日期的快照，没有单列这几个不带日期的别名；到期后别名是失效还是改指向别的模型，官方没写，按同一天预警，待核"
+      "note": "官方弃用页只列了带日期的快照，没有单列这几个不带日期的别名；到期后别名是失效还是改指向别的模型，官方没写，按同一天预警，待核",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2027-04-14",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12",
+          "note": "Azure 按部署的版本算：2024-05-13 到 2027-01-14，2024-08-06/2024-11-20、gpt-4o-mini、gpt-4.1、gpt-4.1-mini 到 2027-04-14；Global/Data Zone Standard 部署到期自动升级 gpt-5.1，Provisioned 不自动升级"
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -448,12 +545,45 @@
         }
       ],
       "source": "https://developers.openai.com/api/docs/deprecations",
-      "checked": "2026-12-03"
+      "checked": "2026-12-03",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2027-04-14",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12",
+          "note": "OpenAI 直连 2026-10-23 已停，Azure 部署还能用到这天"
+        }
+      ]
     },
     {
       "provider": "openai",
       "names": [
-        "gpt-4o-2024-05-13",
+        "gpt-4o-2024-05-13"
+      ],
+      "status": "shutdown",
+      "shutdown_date": "2026-10-23",
+      "announced": null,
+      "replacements": [
+        {
+          "model": "gpt-5.6-sol"
+        }
+      ],
+      "source": "https://developers.openai.com/api/docs/deprecations",
+      "checked": "2026-12-03",
+      "other_channels": [
+        {
+          "channel": "azure",
+          "retire": "2027-01-14",
+          "source": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
+          "checked": "2026-12-12",
+          "note": "Azure 上 Global/Data Zone Standard 到期自动升级 gpt-5.1，Provisioned 不自动升级"
+        }
+      ]
+    },
+    {
+      "provider": "openai",
+      "names": [
         "o1",
         "o1-2024-12-17",
         "o3-mini",

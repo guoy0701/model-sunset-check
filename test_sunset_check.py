@@ -56,8 +56,15 @@ class DataFilesTest(unittest.TestCase):
         for n in ("gpt-5", "gpt-5-mini", "gpt-5-nano", "gpt-5-pro", "o3", "o3-pro"):
             e = t.lookup(n)
             self.assertEqual(e["shutdown_date"], "2026-12-11", n)
-            self.assertEqual(e["status"], "deprecated")
+            self.assertEqual(e["status"], "shutdown")  # 2026-12-12 核实 OpenAI 直连已停
         self.assertEqual(t.lookup("gpt-5-mini")["replacements"][0]["model"], "gpt-6.1-terra")
+        self.assertEqual(sc.azure_retire(t.lookup("gpt-5-mini"))["retire"], "2027-07-13")
+        self.assertEqual(sc.azure_retire(t.lookup("gpt-5"))["retire"], "2027-02-09")
+        self.assertEqual(sc.azure_retire(t.lookup("o3"))["retire"], "2026-11-19")
+        self.assertEqual(sc.azure_retire(t.lookup("gpt-4o-2024-05-13"))["retire"], "2027-01-14")
+        self.assertEqual(sc.azure_retire(t.lookup("gpt-4.1-nano"))["retire"], "2027-04-14")
+        self.assertEqual(t.lookup("o1")["shutdown_date"], "2026-10-23")
+        self.assertIsNone(sc.azure_retire(t.lookup("o1")))
         self.assertEqual(t.lookup("gpt-4o-2024-08-06")["shutdown_date"], "2027-01-14")
         self.assertEqual(t.lookup("gemini-2.5-pro")["status"], "rerouted")
         self.assertIsNone(t.lookup("gpt-5.1-chat-latest"))
@@ -311,6 +318,35 @@ class RegressTest(unittest.TestCase):
         self.assertAlmostEqual(s["bad_rate"], 2 / 5)
         code, out = run_cli("regress-summary", p)
         self.assertIn("建议先别切", out)
+
+
+class ChannelTest(unittest.TestCase):
+    def setUp(self):
+        self.t = sc.Table.load()
+
+    def test_azure_code_gets_azure_date(self):
+        code = 'client = AzureOpenAI(azure_endpoint="https://x.openai.azure.com")\nr = client.chat.completions.create(model="gpt-5-mini")\n'
+        hits = sc.scan_text(code, self.t)
+        self.assertEqual([h["model"] for h in hits], ["gpt-5-mini"])
+        self.assertTrue(any("Azure 退役日 2027-07-13" in n for n in hits[0]["channel_notes"]))
+        row = sc.hit_row(hits[0], sc.parse_date("2026-12-12"))
+        self.assertIn("2027-07-13", sc.render_scan([row], 1, "text"))
+
+    def test_plain_openai_code_has_no_channel_note(self):
+        hits = sc.scan_text('client = OpenAI()\nm = "gpt-5-mini"\n', self.t)
+        self.assertEqual(hits[0]["channel_notes"], [])
+        row = sc.hit_row(hits[0], sc.parse_date("2026-12-12"))
+        self.assertNotIn("Azure 退役日", sc.render_scan([row], 1, "text"))
+
+    def test_openrouter_note(self):
+        hits = sc.scan_text('base_url = "https://openrouter.ai/api/v1"\nm = "openai/gpt-5-nano"\n', self.t)
+        self.assertEqual([h["model"] for h in hits], ["gpt-5-nano"])
+        self.assertTrue(any("OpenRouter" in n for n in hits[0]["channel_notes"]))
+        self.assertFalse(any("Azure 退役日" in n for n in hits[0]["channel_notes"]))
+
+    def test_list_shows_azure(self):
+        out = sc.render_list(self.t, sc.parse_date("2026-12-12"), 400)
+        self.assertIn("Azure 退役日 2027-02-09", out)
 
 
 class ListTest(unittest.TestCase):

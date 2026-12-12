@@ -32,6 +32,7 @@
 | 代码里搜不到型号名，却照样 404 | 型号写在 `.env`、YAML、`docker-compose`、`.ipynb` 里，或者是 OpenRouter 写法 `openai/gpt-5-mini`、微调名 `ft:gpt-…` | `scan` 默认就扫这些配置文件和写法；依赖库自带的默认型号要看库的文档 |
 | Gemini 接口不报错，但回答变了、账单变了，响应里的 `modelVersion` 和你请求的型号对不上 | 2026-12-01 起发给 gemini-2.5-pro 的请求被自动转给 gemini-3.8-flash，按新模型计费 | `python sunset_check.py list --within 45` 看哪些型号在被转发 |
 | 百炼、腾讯云开发、火山方舟的型号调用开始失败 | 见上表：2026-12-30、2027-01-19、2027-01-22、2027-03-01 几批 | 同上；`text-embedding-v1/v2` 换型号后要重新生成全部向量 |
+| 同样写的 `gpt-5-mini`，走 Azure 或 OpenRouter 的项目 12-11 后照常能用，扫出来却说“已关停” | Azure OpenAI 的退役日和 OpenAI 直连不同：gpt-5、gpt-5-nano 到 2027-02-09，gpt-5-mini 到 2027-07-13，gpt-5-pro 到 2027-04-07；o3、o3-pro、o4-mini 在 Azure 上 2026-11-19 就停了，比直连还早。OpenRouter 上 gpt-5、gpt-5-mini、gpt-5-nano 2026-12-12 仍能调（只剩 Azure 一家供应），o3、o3-pro、gpt-5-pro 已下架 | `scan` 检测到 `AzureOpenAI(`、`azure_endpoint`、`.openai.azure.com`、`AZURE_OPENAI_` 会补一句 Azure 退役日；检测到 `openrouter.ai` 或 `openai/` 写法会提示去看 openrouter.ai/api/v1/models 的 `expiration_date` |
 
 ## 快速开始
 
@@ -122,6 +123,7 @@ python sunset_check.py regress 样本.jsonl --old gpt-5-mini --new gpt-6.1-terra
 | OpenAI 单价（标准档，≤272K 输入） | https://developers.openai.com/api/docs/pricing | 2026-12-03 |
 | Gemini 转发和弃用 | https://aistudio.google.com/docs/changelog | 2026-12-03 |
 | Gemini 单价（付费档，≤200K） | https://aistudio.google.com/docs/pricing | 2026-12-03 |
+| Azure OpenAI 退役日（`other_channels`） | https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule | 2026-12-12 |
 
 表里每一条都写了自己的 `source` 和 `checked`。更新时直接改 JSON，改完跑一遍测试，测试会检查每条是否都有来源链接和核对日期、日期能不能解析、型号名有没有重复。
 
@@ -139,7 +141,8 @@ python sunset_check.py regress 样本.jsonl --old gpt-5-mini --new gpt-6.1-terra
 ## 局限
 
 - **只收官方页面上的数据。** 中转站的下线时间可能比官方早，也可能晚，有的会悄悄把旧型号名映射到别的模型上，要以中转站自己的公告为准。中转站单价各家不一样，可以用 `--prices` 换成你自己的价目表。
-- **不带日期的别名没有定论。** OpenAI 2027-01-14 那一批只列了带日期的快照（如 `gpt-4o-2024-08-06`），没有单列 `gpt-4o`、`gpt-4o-mini`、`gpt-4.1`、`gpt-4.1-mini` 这几个别名。工具把它们标成“待核”，按同一天预警。`gpt-4.1-nano` 已于 2026-10-23 关停。
+- **不带日期的别名没有定论。** OpenAI 2027-01-14 那一批只列了带日期的快照（如 `gpt-4o-2024-08-06`），没有单列 `gpt-4o`、`gpt-4o-mini`、`gpt-4.1`、`gpt-4.1-mini` 这几个别名。工具把它们标成“待核”，按同一天预警。`gpt-4.1-nano` 已于 2026-10-23 关停（OpenAI 直连）。
+- **Azure 上这批晚三个月。** gpt-4o 2024-08-06/2024-11-20、gpt-4o-mini 2024-07-18、gpt-4.1、gpt-4.1-mini（2025-04-14）在 Azure 上到 2027-04-14 才退役，gpt-4o 2024-05-13 是 2027-01-14，gpt-4.1-nano 也到 2027-04-14；Global/Data Zone Standard 部署到期自动升级 gpt-5.1，Provisioned 部署不自动升级，要自己建新部署。微软会改日期（gpt-5-mini 11 月初写的是 2027-02-09，后来推到 2027-07-13），以 Azure 门户为准。
 - **gemini-2.5-pro、gemini-2.5-flash 的单价没写。** 官方价格页已经不再列出这两个型号，所以账单里它们的“现在”一栏显示“待核”。它们从 12-01 起已经按新型号计费，“换后”那一栏才是你现在实际付的钱。
 - **gpt-5-pro、o3-pro 的替代方案是 gpt-6.2-sol 的 pro 推理模式，** 官方价格表没有单列这个模式的价格，所以新账单标“待核”。
 - **扫不出拼出来的型号名。** 比如 `f"gpt-{ver}"`，或者从数据库、远程配置中心读出来的型号名。部署环境的环境变量也要自己去查。

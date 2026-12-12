@@ -183,8 +183,41 @@ def clean_context(line, limit=160):
     return s if len(s) <= limit else s[: limit - 3] + "..."
 
 
+AZURE_RE = re.compile(r"AzureOpenAI\(|azure_endpoint|\.openai\.azure\.com|AZURE_OPENAI_")
+OPENROUTER_RE = re.compile(r"openrouter\.ai|[\"'`]openai/")
+
+
+def channel_flags(text):
+    """整个文件里有没有 Azure OpenAI / OpenRouter 的写法。"""
+    return {"azure": bool(AZURE_RE.search(text)), "openrouter": bool(OPENROUTER_RE.search(text))}
+
+
+def azure_retire(entry):
+    for c in entry.get("other_channels", []):
+        if c.get("channel") == "azure":
+            return c
+    return None
+
+
+def channel_notes(entry, flags):
+    """按文件里的写法补一句通道提示（只对 OpenAI 型号）。"""
+    notes = []
+    if entry.get("provider") != "openai":
+        return notes
+    az = azure_retire(entry)
+    if flags.get("azure") and az:
+        t = "检测到 Azure 写法：Azure 退役日 %s，以 Azure 门户为准" % az["retire"]
+        if az.get("note"):
+            t += "（%s）" % az["note"]
+        notes.append(t)
+    if flags.get("openrouter"):
+        notes.append("OpenRouter 可能改走 Azure 通道继续供应，以 openrouter.ai/api/v1/models 的 expiration_date 为准")
+    return notes
+
+
 def scan_text(text, table, path="<text>"):
     hits = []
+    flags = channel_flags(text)
     for lineno, line in enumerate(text.splitlines(), 1):
         for m in TOKEN_RE.finditer(line):
             tok = m.group(0).rstrip(".-_")
@@ -195,7 +228,7 @@ def scan_text(text, table, path="<text>"):
             if is_ambiguous(tok, entry) and not value_like(line, m.start(), end):
                 continue
             hits.append({"file": path, "line": lineno, "model": tok, "entry": entry,
-                         "context": clean_context(line)})
+                         "context": clean_context(line), "channel_notes": channel_notes(entry, flags)})
     return hits
 
 
@@ -220,7 +253,8 @@ def hit_row(h, today):
         "shutdown_date": e["shutdown_date"], "days_left": days_left(e, today),
         "when": describe_days(e, today), "replacement": replacement_text(e),
         "note": e.get("note", ""), "source": e["source"], "checked": e["checked"],
-        "context": h["context"],
+        "context": h["context"], "other_channels": e.get("other_channels", []),
+        "channel_notes": h.get("channel_notes", []),
     }
 
 
@@ -229,10 +263,11 @@ def render_scan(rows, nfiles, fmt):
         return json.dumps({"files_scanned": nfiles, "hits": rows}, ensure_ascii=False, indent=1)
     if fmt == "csv":
         buf = io.StringIO()
-        cols = ["file", "line", "model", "status_label", "shutdown_date", "days_left", "replacement", "note", "source", "context"]
+        cols = ["file", "line", "model", "status_label", "shutdown_date", "days_left", "replacement", "note", "source", "context", "channel_notes"]
         w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
-        w.writerows(rows)
+        for r in rows:
+            w.writerow(dict(r, channel_notes="；".join(r.get("channel_notes", []))))
         return buf.getvalue()
     out = ["扫描了 %d 个文件，找到 %d 处。" % (nfiles, len(rows))]
     if not rows:
@@ -248,10 +283,19 @@ def render_scan(rows, nfiles, fmt):
             name, r["status_label"], r["when"], r["shutdown_date"], len(rs), r["replacement"]))
         if r["note"]:
             out.append("  %-28s 注：%s" % ("", r["note"]))
+        cn = []
+        for x in rs:
+            for t in x.get("channel_notes", []):
+                if t not in cn:
+                    cn.append(t)
+        for t in cn:
+            out.append("  %-28s 注：%s" % ("", t))
     out.append("")
     out.append("明细：")
     for r in rows:
         out.append("  %s:%d  %s  ->  %s" % (r["file"], r["line"], r["model"], r["context"]))
+        for t in r.get("channel_notes", []):
+            out.append("      %s" % t)
     return "\n".join(out)
 
 
@@ -578,7 +622,8 @@ def render_list(table, today, within=None, fmt="text"):
         rows.append({"names": e["names"], "provider": e["provider"], "status": e["status"],
                      "shutdown_date": e["shutdown_date"], "days_left": d, "when": describe_days(e, today),
                      "replacement": replacement_text(e), "note": e.get("note", ""),
-                     "source": e["source"], "checked": e["checked"]})
+                     "source": e["source"], "checked": e["checked"],
+                     "other_channels": e.get("other_channels", [])})
     if fmt == "json":
         return json.dumps(rows, ensure_ascii=False, indent=1)
     out = ["弃用表核对日期：%s；今天按 %s 算。" % (table.meta.get("checked", "?"), today.isoformat()), ""]
@@ -586,6 +631,9 @@ def render_list(table, today, within=None, fmt="text"):
         out.append("%s  %-4s %-14s %s" % (r["shutdown_date"], STATUS_LABEL.get(r["status"], r["status"]),
                                          r["when"], ", ".join(r["names"])))
         out.append("            -> %s%s" % (r["replacement"], ("；" + r["note"]) if r["note"] else ""))
+        for c in r["other_channels"]:
+            out.append("            Azure 退役日 %s%s" % (c["retire"], ("（%s）" % c["note"]) if c.get("note") else "")
+                       if c.get("channel") == "azure" else "            %s：%s" % (c.get("channel"), c["retire"]))
     return "\n".join(out)
 
 
